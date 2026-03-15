@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free US Student Loan Calculator — estimate monthly payments, total interest, and payoff dates for Standard, Graduated, Extended, SAVE, IBR, and ICR repayment plans. Compare federal loan options and PSLF forgiveness timelines.">
+    <meta name="keywords" content="student loan calculator, federal student loan, SAVE plan, IBR, ICR, PAYE, PSLF, loan forgiveness, interest rate, consolidation, income-driven repayment">
+    <meta name="author" content="DarnOsint">
+    <title>US Student Loan Calculator 2025 | Federal & Private Loan Repayment Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>US Student Loan Calculator</h1>
+            <p class="subtitle">Federal & Private Loan Repayment Estimator</p>
+        </header>
+
+        <main>
+            <section class="card input-section">
+                <h2>Loan Details</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="loanBalance">Total Loan Balance ($)</label>
+                        <input type="number" id="loanBalance" placeholder="e.g. 35000" min="0" step="100" value="35000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanType">Loan Type</label>
+                        <select id="loanType">
+                            <option value="undergrad" selected>Undergraduate (6.53%)</option>
+                            <option value="grad">Graduate (8.08%)</option>
+                            <option value="custom">Custom Rate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (%)</label>
+                        <input type="number" id="interestRate" placeholder="e.g. 6.53" min="0" max="30" step="0.01" value="6.53">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annualIncome">Annual Gross Income ($) <span class="hint">Required for IDR plans</span></label>
+                        <input type="number" id="annualIncome" placeholder="e.g. 55000" min="0" step="1000" value="55000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="familySize">Family Size</label>
+                        <select id="familySize">
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pslf">Pursuing PSLF?</label>
+                        <select id="pslf">
+                            <option value="no" selected>No</option>
+                            <option value="yes">Yes — Public Service Loan Forgiveness</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="calculateBtn" class="btn-primary">Calculate All Plans</button>
+            </section>
+
+            <!-- Results Summary -->
+            <section class="card results-section" id="resultsSection" style="display:none;">
+                <h2>Results Summary</h2>
+                <div class="results-grid" id="resultsGrid"></div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="card comparison-section" id="comparisonSection" style="display:none;">
+                <h2>Plan Comparison</h2>
+                <div class="table-wrapper">
+                    <table id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th>Repayment Plan</th>
+                                <th>Monthly Payment</th>
+                                <th>Total Interest</th>
+                                <th>Total Repaid</th>
+                                <th>Payoff Date</th>
+                                <th>Forgiveness</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PSLF Info -->
+            <section class="card pslf-section" id="pslfSection" style="display:none;">
+                <h2>PSLF — Public Service Loan Forgiveness</h2>
+                <div id="pslfInfo"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>This calculator provides estimates only. Consult your loan servicer for official repayment information.</p>
+            <p class="muted">&copy; 2025 DarnOsint &middot; <a href="https://github.com/DarnOsint/us-student-loan-calculator" target="_blank" rel="noopener">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
